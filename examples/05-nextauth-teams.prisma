@@ -1,0 +1,39 @@
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  sessions  Session[]
+  members   TeamMember[]
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  userId       String
+  sessionToken String   @unique
+  expiresAt    DateTime
+  user         User     @relation(fields: [userId], references: [id])
+}
+
+model Team {
+  id      String       @id @default(cuid())
+  slug    String       @unique
+  members TeamMember[]
+  keys    ApiKey[]
+}
+
+model TeamMember {
+  id     String @id @default(cuid())
+  teamId String
+  userId String
+  role   String
+  team   Team   @relation(fields: [teamId], references: [id])
+  user   User   @relation(fields: [userId], references: [id])
+}
+
+model ApiKey {
+  id        String   @id @default(cuid())
+  teamId    String
+  prefix    String
+  hashedKey String   @unique
+  team      Team     @relation(fields: [teamId], references: [id])
+}

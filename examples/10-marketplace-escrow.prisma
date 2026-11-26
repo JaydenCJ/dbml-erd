@@ -1,0 +1,47 @@
+model Merchant {
+  id       String    @id @default(cuid())
+  handle   String    @unique
+  listings Listing[]
+  payouts  Payout[]
+}
+
+model Buyer {
+  id     String  @id @default(cuid())
+  email  String  @unique
+  orders Order[]
+}
+
+model Listing {
+  id         String   @id @default(cuid())
+  merchantId String
+  title      String
+  priceCents Int
+  merchant   Merchant @relation(fields: [merchantId], references: [id])
+  orders     Order[]
+}
+
+model Order {
+  id        String       @id @default(cuid())
+  buyerId   String
+  listingId String
+  status    String
+  buyer     Buyer        @relation(fields: [buyerId], references: [id])
+  listing   Listing      @relation(fields: [listingId], references: [id])
+  escrow    EscrowHold[]
+}
+
+model EscrowHold {
+  id          String   @id @default(cuid())
+  orderId     String
+  amountCents Int
+  releaseAt   DateTime
+  order       Order    @relation(fields: [orderId], references: [id])
+}
+
+model Payout {
+  id          String   @id @default(cuid())
+  merchantId  String
+  amountCents Int
+  settledAt   DateTime?
+  merchant    Merchant @relation(fields: [merchantId], references: [id])
+}

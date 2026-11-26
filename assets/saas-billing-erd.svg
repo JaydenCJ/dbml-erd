@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1108" height="484" viewBox="-24 -24 1108 484" role="img" aria-labelledby="diagram-title">
+<title id="diagram-title">Entity relationship diagram</title>
+<defs><marker id="fk-arrow" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="7" markerHeight="6" orient="auto"><path d="M 0 0 L 10 4 L 0 8 Z" fill="#42585c"/></marker></defs>
+<rect x="-24" y="-24" width="1108" height="484" fill="#f8f9f7"/>
+<path data-from="memberships.org_id" data-to="organizations.id" d="M 789 82 C 543.5 82 543.5 50 298 50" fill="none" stroke="#42585c" stroke-width="2" marker-end="url(#fk-arrow)"><title>memberships.org_id to organizations.id</title></path>
+<path data-from="memberships.user_id" data-to="users.id" d="M 789 114 C 743 114 743 50 697 50" fill="none" stroke="#42585c" stroke-width="2" marker-end="url(#fk-arrow)"><title>memberships.user_id to users.id</title></path>
+<path data-from="subscriptions.org_id" data-to="organizations.id" d="M 397 316 H 433 V 50 H 298" fill="none" stroke="#42585c" stroke-width="2" marker-end="url(#fk-arrow)"><title>subscriptions.org_id to organizations.id</title></path>
+<path data-from="invoices.subscription_id" data-to="subscriptions.id" d="M 489 316 C 443 316 443 284 397 284" fill="none" stroke="#42585c" stroke-width="2" marker-end="url(#fk-arrow)"><title>invoices.subscription_id to subscriptions.id</title></path>
+<g font-family="monospace" font-size="13" fill="#172021">
+<g data-table="organizations" transform="translate(0 0)">
+<rect width="298" height="170" rx="4" fill="#ffffff" stroke="#515b59"/>
+<rect x="1" y="1" width="296" height="33" rx="3" fill="#222c2b"/>
+<text x="14" y="22" fill="#ffffff" font-size="15" font-weight="bold">organizations</text>
+<g data-testid="col-node-organizations-id"><path d="M 1 34 h 296" stroke="#d8ddda"/>
+<text x="14" y="55">id</text><text x="120" y="55" fill="#325f52" font-size="12">PK</text><text x="284" y="55" text-anchor="end" fill="#424c51">uuid</text></g>
+<g data-testid="col-node-organizations-slug"><path d="M 1 66 h 296" stroke="#d8ddda"/>
+<text x="14" y="87">slug</text><text x="120" y="87" fill="#325f52" font-size="12">NN UQ</text><text x="284" y="87" text-anchor="end" fill="#424c51">varchar(64)</text></g>
+<g data-testid="col-node-organizations-plan_tier"><path d="M 1 98 h 296" stroke="#d8ddda"/>
+<text x="14" y="119">plan_tier</text><text x="120" y="119" fill="#325f52" font-size="12">NN</text><text x="284" y="119" text-anchor="end" fill="#424c51">varchar(32)</text></g>
+<g data-testid="col-node-organizations-created_at"><path d="M 1 130 h 296" stroke="#d8ddda"/>
+<text x="14" y="151">created_at</text><text x="120" y="151" fill="#325f52" font-size="12">NN</text><text x="284" y="151" text-anchor="end" fill="#424c51">timestamptz</text></g>
+</g>
+<g data-table="users" transform="translate(390 0)">
+<rect width="307" height="170" rx="4" fill="#ffffff" stroke="#515b59"/>
+<rect x="1" y="1" width="305" height="33" rx="3" fill="#222c2b"/>
+<text x="14" y="22" fill="#ffffff" font-size="15" font-weight="bold">users</text>
+<g data-testid="col-node-users-id"><path d="M 1 34 h 305" stroke="#d8ddda"/>
+<text x="14" y="55">id</text><text x="120" y="55" fill="#325f52" font-size="12">PK</text><text x="293" y="55" text-anchor="end" fill="#424c51">uuid</text></g>
+<g data-testid="col-node-users-email"><path d="M 1 66 h 305" stroke="#d8ddda"/>
+<text x="14" y="87">email</text><text x="120" y="87" fill="#325f52" font-size="12">NN UQ</text><text x="293" y="87" text-anchor="end" fill="#424c51">varchar(255)</text></g>
+<g data-testid="col-node-users-full_name"><path d="M 1 98 h 305" stroke="#d8ddda"/>
+<text x="14" y="119">full_name</text><text x="120" y="119" fill="#325f52" font-size="12">NN</text><text x="293" y="119" text-anchor="end" fill="#424c51">varchar(120)</text></g>
+<g data-testid="col-node-users-created_at"><path d="M 1 130 h 305" stroke="#d8ddda"/>
+<text x="14" y="151">created_at</text><text x="120" y="151" fill="#325f52" font-size="12">NN</text><text x="293" y="151" text-anchor="end" fill="#424c51">timestamptz</text></g>
+</g>
+<g data-table="memberships" transform="translate(789 0)">
+<rect width="271" height="170" rx="4" fill="#ffffff" stroke="#515b59"/>
+<rect x="1" y="1" width="269" height="33" rx="3" fill="#222c2b"/>
+<text x="14" y="22" fill="#ffffff" font-size="15" font-weight="bold">memberships</text>
+<g data-testid="col-node-memberships-id"><path d="M 1 34 h 269" stroke="#d8ddda"/>
+<text x="14" y="55">id</text><text x="93" y="55" fill="#325f52" font-size="12">PK</text><text x="257" y="55" text-anchor="end" fill="#424c51">uuid</text></g>
+<g data-testid="col-node-memberships-org_id"><path d="M 1 66 h 269" stroke="#d8ddda"/>
+<text x="14" y="87">org_id</text><text x="93" y="87" fill="#325f52" font-size="12">FK NN</text><text x="257" y="87" text-anchor="end" fill="#424c51">uuid</text></g>
+<g data-testid="col-node-memberships-user_id"><path d="M 1 98 h 269" stroke="#d8ddda"/>
+<text x="14" y="119">user_id</text><text x="93" y="119" fill="#325f52" font-size="12">FK NN</text><text x="257" y="119" text-anchor="end" fill="#424c51">uuid</text></g>
+<g data-testid="col-node-memberships-role"><path d="M 1 130 h 269" stroke="#d8ddda"/>
+<text x="14" y="151">role</text><text x="93" y="151" fill="#325f52" font-size="12">NN</text><text x="257" y="151" text-anchor="end" fill="#424c51">varchar(32)</text></g>
+</g>
+<g data-table="subscriptions" transform="translate(0 234)">
+<rect width="397" height="202" rx="4" fill="#ffffff" stroke="#515b59"/>
+<rect x="1" y="1" width="395" height="33" rx="3" fill="#222c2b"/>
+<text x="14" y="22" fill="#ffffff" font-size="15" font-weight="bold">subscriptions</text>
+<g data-testid="col-node-subscriptions-id"><path d="M 1 34 h 395" stroke="#d8ddda"/>
+<text x="14" y="55">id</text><text x="210" y="55" fill="#325f52" font-size="12">PK</text><text x="383" y="55" text-anchor="end" fill="#424c51">uuid</text></g>
+<g data-testid="col-node-subscriptions-org_id"><path d="M 1 66 h 395" stroke="#d8ddda"/>
+<text x="14" y="87">org_id</text><text x="210" y="87" fill="#325f52" font-size="12">FK NN</text><text x="383" y="87" text-anchor="end" fill="#424c51">uuid</text></g>
+<g data-testid="col-node-subscriptions-provider_customer_id"><path d="M 1 98 h 395" stroke="#d8ddda"/>
+<text x="14" y="119">provider_customer_id</text><text x="210" y="119" fill="#325f52" font-size="12">NN</text><text x="383" y="119" text-anchor="end" fill="#424c51">varchar(128)</text></g>
+<g data-testid="col-node-subscriptions-status"><path d="M 1 130 h 395" stroke="#d8ddda"/>
+<text x="14" y="151">status</text><text x="210" y="151" fill="#325f52" font-size="12">NN</text><text x="383" y="151" text-anchor="end" fill="#424c51">varchar(32)</text></g>
+<g data-testid="col-node-subscriptions-current_period_end"><path d="M 1 162 h 395" stroke="#d8ddda"/>
+<text x="14" y="183">current_period_end</text><text x="210" y="183" fill="#325f52" font-size="12">NN</text><text x="383" y="183" text-anchor="end" fill="#424c51">timestamptz</text></g>
+</g>
+<g data-table="invoices" transform="translate(489 234)">
+<rect width="343" height="202" rx="4" fill="#ffffff" stroke="#515b59"/>
+<rect x="1" y="1" width="341" height="33" rx="3" fill="#222c2b"/>
+<text x="14" y="22" fill="#ffffff" font-size="15" font-weight="bold">invoices</text>
+<g data-testid="col-node-invoices-id"><path d="M 1 34 h 341" stroke="#d8ddda"/>
+<text x="14" y="55">id</text><text x="165" y="55" fill="#325f52" font-size="12">PK</text><text x="329" y="55" text-anchor="end" fill="#424c51">uuid</text></g>
+<g data-testid="col-node-invoices-subscription_id"><path d="M 1 66 h 341" stroke="#d8ddda"/>
+<text x="14" y="87">subscription_id</text><text x="165" y="87" fill="#325f52" font-size="12">FK NN</text><text x="329" y="87" text-anchor="end" fill="#424c51">uuid</text></g>
+<g data-testid="col-node-invoices-amount_cents"><path d="M 1 98 h 341" stroke="#d8ddda"/>
+<text x="14" y="119">amount_cents</text><text x="165" y="119" fill="#325f52" font-size="12">NN</text><text x="329" y="119" text-anchor="end" fill="#424c51">int</text></g>
+<g data-testid="col-node-invoices-currency"><path d="M 1 130 h 341" stroke="#d8ddda"/>
+<text x="14" y="151">currency</text><text x="165" y="151" fill="#325f52" font-size="12">NN</text><text x="329" y="151" text-anchor="end" fill="#424c51">char(3)</text></g>
+<g data-testid="col-node-invoices-paid_at"><path d="M 1 162 h 341" stroke="#d8ddda"/>
+<text x="14" y="183">paid_at</text><text x="165" y="183" fill="#325f52" font-size="12"></text><text x="329" y="183" text-anchor="end" fill="#424c51">timestamptz</text></g>
+</g>
+</g>
+</svg>

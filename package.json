@@ -1,0 +1,36 @@
+{
+  "name": "dbml-erd",
+  "version": "1.0.0",
+  "description": "Zero-dependency PostgreSQL DDL, DBML, and Prisma schema converter and standalone SVG ERD renderer for local dev and GitHub PRs.",
+  "type": "module",
+  "main": "./src/schema-engine.mjs",
+  "exports": {
+    ".": "./src/schema-engine.mjs"
+  },
+  "bin": {
+    "dbml-erd": "./bin/dbml-erd.mjs"
+  },
+  "scripts": {
+    "test": "node test/run-tests.mjs"
+  },
+  "keywords": [
+    "dbml",
+    "postgresql",
+    "prisma",
+    "erd",
+    "svg",
+    "schema",
+    "ddl",
+    "database-diagram",
+    "cli"
+  ],
+  "license": "MIT",
+  "homepage": "https://dbml.ai/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/JaydenCJ/dbml-erd.git"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,41 @@
+Table customers {
+  id uuid [pk]
+  email varchar [not null, unique]
+  tier varchar [default: 'standard']
+}
+
+Table warehouses {
+  id uuid [pk]
+  code varchar [not null, unique]
+  region varchar [not null]
+}
+
+Table skus {
+  id uuid [pk]
+  sku_code varchar [not null, unique]
+  title varchar [not null]
+  unit_price_cents int [not null]
+}
+
+Table stock_levels {
+  id uuid [pk]
+  warehouse_id uuid [ref: > warehouses.id]
+  sku_id uuid [ref: > skus.id]
+  on_hand int [not null]
+  reserved int [not null]
+}
+
+Table orders {
+  id uuid [pk]
+  customer_id uuid [ref: > customers.id]
+  status varchar [not null]
+  placed_at timestamptz
+}
+
+Table order_lines {
+  id uuid [pk]
+  order_id uuid [ref: > orders.id]
+  sku_id uuid [ref: > skus.id]
+  quantity int [not null]
+  unit_price_cents int [not null]
+}

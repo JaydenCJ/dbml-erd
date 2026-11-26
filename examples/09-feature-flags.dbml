@@ -1,0 +1,26 @@
+Table environments {
+  id uuid [pk]
+  key varchar [not null, unique]
+}
+
+Table flags {
+  id uuid [pk]
+  flag_key varchar [not null, unique]
+  value_type varchar [not null]
+}
+
+Table rollout_rules {
+  id uuid [pk]
+  flag_id uuid [ref: > flags.id]
+  environment_id uuid [ref: > environments.id]
+  percentage int [not null]
+  enabled boolean [not null]
+}
+
+Table exposures {
+  id bigint [pk]
+  flag_id uuid [ref: > flags.id]
+  subject_hash varchar [not null]
+  variant varchar [not null]
+  seen_at timestamptz [not null]
+}

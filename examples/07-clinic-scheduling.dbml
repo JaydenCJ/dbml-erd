@@ -1,0 +1,26 @@
+Table clinics {
+  id uuid [pk]
+  name varchar [not null]
+  timezone varchar [not null]
+}
+
+Table practitioners {
+  id uuid [pk]
+  clinic_id uuid [ref: > clinics.id]
+  specialty varchar [not null]
+}
+
+Table patients {
+  id uuid [pk]
+  mrn varchar [not null, unique]
+  birth_year int
+}
+
+Table appointments {
+  id uuid [pk]
+  clinic_id uuid [ref: > clinics.id]
+  practitioner_id uuid [ref: > practitioners.id]
+  patient_id uuid [ref: > patients.id]
+  starts_at timestamptz [not null]
+  status varchar [not null]
+}
