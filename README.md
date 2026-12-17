@@ -6,6 +6,8 @@ Zero-dependency **PostgreSQL DDL, DBML, and Prisma** schema parser, bidirectiona
 - **Runtime dependencies**: `0` (pure ES modules, Node 18+)
 - **Privacy**: Your schema never leaves your machine or CI runner.
 
+> **Domain & Turnkey Acquisition**: The exact-match domain **`dbml.ai`** (prepaid through May 25, 2028) is available for acquisition — **$988 Buy It Now** (or 9-month installments) via [Afternic / GoDaddy](https://www.afternic.com/domain/dbml.ai), or direct inquiry at `1go1ejapan@gmail.com`.
+
 ## Quick Start (CLI)
 
 ```bash
